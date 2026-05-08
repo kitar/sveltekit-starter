@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-Webフォーム。SvelteKitで実装し、Cloudflare Workers（`@sveltejs/adapter-cloudflare`）にデプロイする。フォーム送信内容はGoogle ChatのWebhookに転送される。
+SvelteKitで実装し、Cloudflare Workers（`@sveltejs/adapter-cloudflare`）にデプロイする想定のアプリケーション。
 
 ## よく使うコマンド
 
@@ -20,11 +20,14 @@ Webフォーム。SvelteKitで実装し、Cloudflare Workers（`@sveltejs/adapte
 
 テストランナーは未導入。
 
-## アーキテクチャ
+## 実装ガイドライン
 
 - フレームワークはSvelte 5（およびSvelteKit）を採用。
-- フォームは `sveltekit-superforms` + `zod` v4 で実装する。
-- 送信先のWebhook URLはシークレットとして扱う: `GOOGLE_CHAT_WEBHOOK_URL`
+- フォームを作る場合は:
+  - `sveltekit-superforms` + `zod` v4 で実装する。
+  - WebhookでGoogleチャットに送信する。
+  - Webhook URLはシークレットとして扱う: `GOOGLE_CHAT_WEBHOOK_URL`
+- シークレットを扱う場合は:
   - ローカル: `.env`に書く。現在のWranglerは`.env`も読めるので、`npm run dev`でも`npm run preview`でも`.env`ひとつあれば良い。
   - 本番: CloudflareのWebコンソールで直接登録する。
 
